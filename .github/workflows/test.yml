@@ -1,0 +1,31 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  install:
+    strategy:
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Install
+        run: |
+          brew update
+          brew --version
+          brew tap pierrelgol/tap
+          brew trust --formula pierrelgol/tap/zust
+          brew install zust
+
+      - name: Test
+        run: |
+          brew test zust
+          brew audit --strict --formula pierrelgol/tap/zust
+          zust --version
+          zust -P -d 1 "$(brew --prefix)"
