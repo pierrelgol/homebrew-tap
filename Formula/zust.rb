@@ -1,8 +1,8 @@
 class Zust < Formula
   desc "Disk usage as a tree, like dust"
   homepage "https://github.com/pierrelgol/zust"
-  url "https://github.com/pierrelgol/zust/archive/refs/tags/v0.1.2.tar.gz"
-  sha256 "3cf3c335decee72a8aba1b2feb9d9906abc0ace7b9a780a93d2078a386665354"
+  url "https://github.com/pierrelgol/zust/archive/refs/tags/v0.1.3.tar.gz"
+  sha256 "023cafff2de917310980ef5dbdfdf84c701409303d8fbf45423a5b1de52ad32d"
   license "MIT"
   head "https://github.com/pierrelgol/zust.git", branch: "main"
 
